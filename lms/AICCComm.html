@@ -936,11 +936,16 @@ function GetAICCURL(){
 
             WriteToDebug("Checking for presense of 'http://'");
 
-            if (strURL.indexOf("http://") < 0 && strURL.indexOf("https://") < 0){
+            if (!/^https?:\/\//i.test(strURL)){
                 WriteToDebug("Prepending 'http://'");
                 strURL = "http://" + strURL;
             }
         }
+    }
+
+    if (strURL && !/^https?:\/\//i.test(strURL)){
+        WriteToDebug("Rejecting AICC_URL without an http(s) scheme");
+        strURL = "";
     }
 
     WriteToDebug("GetAICCURL returning: " + strURL);
